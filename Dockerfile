@@ -2,7 +2,7 @@ FROM eclipse-temurin:17-jdk AS build
 RUN apt-get update && apt-get install maven -y
 COPY . .
 
-RUN mvn clean install -DskipTests
+RUN mvn clean package -DskipTests
 
 FROM eclipse-temurin:17-jdk
 EXPOSE 8080
