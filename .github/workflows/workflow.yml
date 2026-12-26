@@ -16,4 +16,4 @@ jobs:
           cache: maven
       - run: java --version
       - name: Build with Maven
-        run: ./mvnw -B clean package
+        run: sh ./mvnw -B clean package
