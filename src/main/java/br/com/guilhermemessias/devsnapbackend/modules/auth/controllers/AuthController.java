@@ -1,9 +1,11 @@
 package br.com.guilhermemessias.devsnapbackend.modules.auth.controllers;
 
 import br.com.guilhermemessias.devsnapbackend.modules.auth.dtos.request.AuthenticateUserRequestDTO;
+import br.com.guilhermemessias.devsnapbackend.modules.auth.dtos.request.RefreshUserTokenRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.auth.dtos.response.AuthenticateUserResponseDTO;
+import br.com.guilhermemessias.devsnapbackend.modules.auth.dtos.response.RefreshUserTokenResponseDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.auth.services.AuthenticateUserUseCase;
-
+import br.com.guilhermemessias.devsnapbackend.modules.auth.services.RefreshUserTokenUseCase;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,9 +21,19 @@ public class AuthController {
     @Autowired
     private AuthenticateUserUseCase authenticateUserUseCase;
 
+    @Autowired
+    private RefreshUserTokenUseCase refreshUserTokenUseCase;
+
     @PostMapping("/login")
     public ResponseEntity<AuthenticateUserResponseDTO> login(@Valid @RequestBody AuthenticateUserRequestDTO request) {
         AuthenticateUserResponseDTO response = authenticateUserUseCase.execute(request);
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("/refresh-token")
+    public ResponseEntity<RefreshUserTokenResponseDTO> refreshToken(@Valid @RequestBody RefreshUserTokenRequestDTO request) {
+        RefreshUserTokenResponseDTO response = refreshUserTokenUseCase.execute(request);
 
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
