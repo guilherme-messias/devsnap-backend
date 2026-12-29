@@ -38,4 +38,11 @@ public class ExceptionHandlerController {
         problemDetail.setTitle("User Already Exists");
         return problemDetail;
     }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDeniedException(AccessDeniedException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+        problemDetail.setTitle("Access Denied");
+        return problemDetail;
+    }
 }
