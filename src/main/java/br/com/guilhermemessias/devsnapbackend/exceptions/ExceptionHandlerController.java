@@ -47,7 +47,7 @@ public class ExceptionHandlerController {
     }
 
     @ExceptionHandler(InvalidRefreshTokenException.class)
-    public ProblemDetail handleInvalidRefreshTokenException(InvalidRefreshTokenException ex) {
+    public ProblemDetail handleInvalidRefreshTokenException() {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.UNAUTHORIZED, "Refresh token is invalid. Please log in again.");
         problemDetail.setTitle("Invalid Refresh Token");
