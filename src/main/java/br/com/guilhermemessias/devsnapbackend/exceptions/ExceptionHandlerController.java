@@ -45,4 +45,20 @@ public class ExceptionHandlerController {
         problemDetail.setTitle("Access Denied");
         return problemDetail;
     }
+
+    @ExceptionHandler(InvalidRefreshTokenException.class)
+    public ProblemDetail handleInvalidRefreshTokenException(InvalidRefreshTokenException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "Refresh token is invalid. Please log in again.");
+        problemDetail.setTitle("Invalid Refresh Token");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(RefreshTokenExpiredException.class)
+    public ProblemDetail handleRefreshTokenExpiredException(RefreshTokenExpiredException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problemDetail.setTitle("Refresh Token Expired");
+        return problemDetail;
+    }
 }
