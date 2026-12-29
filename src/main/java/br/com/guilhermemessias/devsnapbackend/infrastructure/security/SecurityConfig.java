@@ -1,4 +1,4 @@
-package br.com.guilhermemessias.devsnapbackend.security;
+package br.com.guilhermemessias.devsnapbackend.infrastructure.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
