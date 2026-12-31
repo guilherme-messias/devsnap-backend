@@ -45,7 +45,7 @@ public class RefreshUserTokenUseCase {
         try {
             userId = UUID.fromString(subject);
         } catch (IllegalArgumentException exception) {
-            throw new InvalidRefreshTokenException("Invalid refresh token", exception);
+            throw new InvalidRefreshTokenException("Invalid refresh token");
         }
 
         UserEntity user = userRepository.findById(userId)

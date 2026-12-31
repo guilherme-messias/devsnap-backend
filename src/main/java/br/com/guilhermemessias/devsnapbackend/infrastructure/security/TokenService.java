@@ -41,9 +41,9 @@ public class TokenService {
                     .build()
                     .verify(refreshToken);
         } catch (TokenExpiredException exception) {
-            throw new RefreshTokenExpiredException("Refresh token has expired. Please log in again.", exception);
+            throw new RefreshTokenExpiredException("Refresh token has expired. Please log in again.");
         } catch (JWTVerificationException exception) {
-            throw new InvalidRefreshTokenException("Invalid refresh token", exception);
+            throw new InvalidRefreshTokenException("Invalid refresh token");
         }
     }
 
