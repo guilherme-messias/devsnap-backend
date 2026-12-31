@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -46,6 +47,7 @@ public class UserEntity implements UserDetails {
     private LocalDateTime updatedAt;
 
     @Override
+    @NullMarked
     public Collection<? extends GrantedAuthority> getAuthorities() {
         if (role == null) {
             return List.of();
@@ -59,6 +61,7 @@ public class UserEntity implements UserDetails {
     }
 
     @Override
+    @NullMarked
     public String getUsername() {
         return email;
     }
