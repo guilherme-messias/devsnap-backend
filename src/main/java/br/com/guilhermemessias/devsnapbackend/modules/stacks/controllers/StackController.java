@@ -3,7 +3,6 @@ package br.com.guilhermemessias.devsnapbackend.modules.stacks.controllers;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.CreateStackRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.DeleteStackRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.GetStackRequestDTO;
-import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.ListStacksRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.UpdateStackRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.CreateStackResponseDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.DeleteStackResponseDTO;
@@ -66,7 +65,7 @@ public class StackController {
 
     @GetMapping
     public ResponseEntity<ListStacksResponseDTO> listStacks(@AuthenticationPrincipal UserEntity user) {
-        return ResponseEntity.ok(listStacksUseCase.execute(user, new ListStacksRequestDTO()));
+        return ResponseEntity.ok(listStacksUseCase.execute(user));
     }
 
     @PatchMapping("/{id}")
