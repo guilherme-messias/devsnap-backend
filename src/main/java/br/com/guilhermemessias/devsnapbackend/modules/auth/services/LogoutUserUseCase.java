@@ -1,5 +1,6 @@
 package br.com.guilhermemessias.devsnapbackend.modules.auth.services;
 
+import br.com.guilhermemessias.devsnapbackend.exceptions.UserNotFoundException;
 import br.com.guilhermemessias.devsnapbackend.modules.users.UserEntity;
 import br.com.guilhermemessias.devsnapbackend.modules.users.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -16,12 +17,11 @@ public class LogoutUserUseCase {
     public void execute(Authentication authentication) {
         log.debug("Logging out user with email: {}", authentication.getName());
 
-        UserEntity user = userRepository.findByEmail(authentication.getName()).stream().findFirst().orElse(null);
+        UserEntity user = userRepository.findByEmail(authentication.getName()).stream().findFirst()
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
 
-        if (user != null) {
-            user.setHashedRefreshToken(null);
-            userRepository.save(user);
-            log.debug("User with email: {} logged out successfully", authentication.getName());
-        }
+        user.setHashedRefreshToken(null);
+        userRepository.save(user);
+        log.debug("User with email: {} logged out successfully", authentication.getName());
     }
 }
