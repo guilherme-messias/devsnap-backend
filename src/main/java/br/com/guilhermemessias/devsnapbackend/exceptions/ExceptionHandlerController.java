@@ -61,4 +61,25 @@ public class ExceptionHandlerController {
         problemDetail.setTitle("Refresh Token Expired");
         return problemDetail;
     }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail handleUserNotFoundException(UserNotFoundException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setTitle("User Not Found");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(StackAlreadyExistsException.class)
+    public ProblemDetail handleStackAlreadyExistsException(StackAlreadyExistsException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problemDetail.setTitle("Stack Already Exists");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(StackNotFoundException.class)
+    public ProblemDetail handleStackNotFoundException(StackNotFoundException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setTitle("Stack Not Found");
+        return problemDetail;
+    }
 }
