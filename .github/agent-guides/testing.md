@@ -1,8 +1,9 @@
 # Testes
 
-- Testes unitários de use cases seguem os pacotes da aplicação e instanciam o
-  use case com mocks Mockito; `ReflectionTestUtils` injeta os campos e valores
-  de configuração quando necessário.
+- Cada service possui sua própria classe de teste, nomeada
+  `<NomeDoService>Test`, no pacote correspondente. Testes unitários de use cases
+  instanciam o use case com mocks Mockito; `ReflectionTestUtils` injeta os
+  campos e valores de configuração quando necessário.
 - Para regras de acesso, `SecurityConfigTest` configura `MockMvc` com
   `springSecurity()`, uma configuração de teste e controller de teste; verifique
   o comportamento HTTP.

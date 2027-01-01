@@ -11,3 +11,6 @@
 - Senhas usam `BCryptPasswordEncoder`. Login salva o hash SHA-256 do refresh
   token em `UserEntity.hashedRefreshToken`; refresh verifica e substitui esse
   hash, e logout o remove. Expirações de JWT são em segundos.
+- Cada service possui sua própria classe de teste, nomeada
+  `<NomeDoService>Test`. Mantenha os testes de controller e de regras de acesso
+  nas respectivas classes de teste.
