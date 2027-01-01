@@ -5,7 +5,6 @@ import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.Delete
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.GetStackRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.request.UpdateStackRequestDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.CreateStackResponseDTO;
-import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.DeleteStackResponseDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.GetStackResponseDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.ListStacksResponseDTO;
 import br.com.guilhermemessias.devsnapbackend.modules.stacks.dtos.response.UpdateStackResponseDTO;
@@ -75,8 +74,8 @@ public class StackController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<DeleteStackResponseDTO> deleteStack(@AuthenticationPrincipal UserEntity user,
-                                                               @PathVariable UUID id) {
-        return ResponseEntity.ok(deleteStackUseCase.execute(user, new DeleteStackRequestDTO(id)));
+    public ResponseEntity<Void> deleteStack(@AuthenticationPrincipal UserEntity user, @PathVariable UUID id) {
+        deleteStackUseCase.execute(user, new DeleteStackRequestDTO(id));
+        return ResponseEntity.noContent().build();
     }
 }
