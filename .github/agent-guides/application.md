@@ -15,8 +15,11 @@
   após executar regras de negócio e persistência.
 - Separe records de entrada e saída em `dtos/request` e `dtos/response`;
   use validações Jakarta com mensagens nos campos de entrada. DTOs devem conter
-  apenas os parâmetros do record, sem métodos ou lógica no corpo. Monte respostas explícitas nos use cases, incluindo
-  DTOs resumidos para dados relacionados, em vez de retornar entidades JPA diretamente.
+  apenas os parâmetros do record, sem métodos ou lógica no corpo. Não crie
+  DTOs de request ou response sem campos: quando não houver dados a receber ou
+  retornar, não use DTO para essa entrada ou saída. Monte respostas explícitas
+  nos use cases, incluindo DTOs resumidos para dados relacionados, em vez de
+  retornar entidades JPA diretamente.
 - Coloque exceções de domínio em `exceptions` e seus mapeamentos em
   `ExceptionHandlerController`: erros de validação são um mapa campo/mensagem;
   os erros de domínio existentes usam `ProblemDetail` com status e título.
